@@ -1,16 +1,31 @@
-<!DOCTYPE html>
+<div role="form">
+    <input 
+        type="text" 
+        id="item-name-input" 
+        placeholder="Enter item name" 
+        aria-label="Item Name"
+    />
 
-<html>
+    <input 
+        type="number" 
+        id="item-price-input" 
+        placeholder="Enter price" 
+        aria-label="Item Price"
+    />
 
-<head>
-	<link rel="stylesheet" href="./styles.css">
-</head>
+    <button id="add" aria-label="Add Item">Add</button>
+</div>
 
-<body>
-	<!-- the entire body must be written by student -->
-    <script type="text/javascript" src="./script.js">
-</script>
+<table border="1" role="table">
+    <thead>
+        <tr>
+            <th id="item">Item</th>
+            <th id="price">Price</th>
+        </tr>
+    </thead>
+    <tbody id="table-body" role="rowgroup">
+        <!-- Dynamic rows will come here -->
+    </tbody>
+</table>
 
-</body>
-
-</html>
+<h3 id="total">Grand Total: 0</h3>
