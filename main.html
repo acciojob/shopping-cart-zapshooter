@@ -2,30 +2,33 @@
     <input 
         type="text" 
         id="item-name-input" 
-        placeholder="Enter item name" 
-        aria-label="Item Name"
+        placeholder="Name"
+    />
+
+    <input 
+        type="number" 
+        id="item-qty-input" 
+        placeholder="Quantity"
     />
 
     <input 
         type="number" 
         id="item-price-input" 
-        placeholder="Enter price" 
-        aria-label="Item Price"
+        placeholder="Price"
     />
 
-    <button id="add" aria-label="Add Item">Add</button>
+    <button id="add">Add</button>
 </div>
 
 <table border="1" role="table">
     <thead>
         <tr>
             <th id="item">Item</th>
+            <th>Qty</th>
             <th id="price">Price</th>
         </tr>
     </thead>
-    <tbody id="table-body" role="rowgroup">
-        <!-- Dynamic rows will come here -->
-    </tbody>
+    <tbody id="table-body"></tbody>
 </table>
 
 <h3 id="total">Grand Total: 0</h3>

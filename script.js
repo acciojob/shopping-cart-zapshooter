@@ -1,5 +1,5 @@
-//your code here
 const itemInput = document.getElementById("item-name-input");
+const qtyInput = document.getElementById("item-qty-input");
 const priceInput = document.getElementById("item-price-input");
 const addBtn = document.getElementById("add");
 const tableBody = document.getElementById("table-body");
@@ -8,37 +8,41 @@ const totalDisplay = document.getElementById("total");
 let total = 0;
 
 addBtn.addEventListener("click", function () {
-    const itemName = itemInput.value.trim();
-    const itemPrice = parseFloat(priceInput.value);
+    const name = itemInput.value.trim();
+    const qty = parseInt(qtyInput.value);
+    const price = parseFloat(priceInput.value);
 
     // 🚫 Validation
-    if (itemName === "" || isNaN(itemPrice) || itemPrice <= 0) {
-        alert("Please enter valid item name and price");
+    if (!name || isNaN(qty) || qty <= 0 || isNaN(price) || price <= 0) {
         return;
     }
 
-    // ✅ Create table row
+    const itemTotal = qty * price;
+
+    // Create row
     const row = document.createElement("tr");
-    row.setAttribute("role", "row");
 
     const nameCell = document.createElement("td");
-    nameCell.textContent = itemName;
-    nameCell.setAttribute("role", "cell");
+    nameCell.textContent = name;
+
+    const qtyCell = document.createElement("td");
+    qtyCell.textContent = qty;
 
     const priceCell = document.createElement("td");
-    priceCell.textContent = itemPrice;
-    priceCell.setAttribute("role", "cell");
+    priceCell.textContent = itemTotal;
 
     row.appendChild(nameCell);
+    row.appendChild(qtyCell);
     row.appendChild(priceCell);
 
     tableBody.appendChild(row);
 
-    // ✅ Update total
-    total += itemPrice;
-    totalDisplay.textContent = `Grand Total: ${total}`;
+    // Update total
+    total += itemTotal;
+    totalDisplay.textContent = total;
 
-    // ✅ Clear inputs
+    // Clear inputs
     itemInput.value = "";
+    qtyInput.value = "";
     priceInput.value = "";
 });
